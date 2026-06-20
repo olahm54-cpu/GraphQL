@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GraphQL Profile Project</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <!-- LOGIN SCREEN -->
+    <section id="login-screen" class="login-screen">
+      <div class="login-card">
+        <div class="corner corner-tl"></div>
+        <div class="corner corner-br"></div>
+          <img src="assets/Logo.png" alt="logo" class="logo">
+
+      
+        <h1>Login to<br />GraphQL</h1>
+        <p class="login-copy">Enter your credentials to access your profile dashboard.</p>
+
+        <form id="login-form">
+          <label for="identifier">Username or Email</label>
+          <input
+            id="identifier"
+            type="text"
+            placeholder="Your Username or Name@email.com"
+            autocomplete="username"
+            required
+          />
+
+          <label for="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            placeholder="Your password"
+            autocomplete="current-password"
+            required
+          />
+
+          <button id="login-btn" type="submit">Login</button>
+          <p id="error-message" class="error hidden"></p>
+        </form>
+      </div>
+
+      <aside class="login-visual" aria-label="Decorative image">
+        <img src="assets/eye.png" alt="eye" />
+      </aside>
+    </section>
+
+    <!-- DASHBOARD SCREEN -->
+    <section id="dashboard-screen" class="dashboard-screen hidden">
+      <header class="dash-header">
+        
+          <img src="assets/Logo.png" alt="logo" class="logo">
+    
+
+        <div class="dash-status">GraphQL Profile Project</div>
+      </header>
+
+      <div class="dashboard-grid">
+        <aside class="left-column">
+          <section class="panel user-panel">
+            <div class="panel-top compact">
+              <h2>User Profile</h2>
+            </div>
+
+            <div class="profile-row">
+              <div class="profile-copy">
+                <p class="tiny-label">Welcome Back,</p>
+                <h1 id="welcome-title">Loading...</h1>
+                <p id="user-info" class="profile-meta">User ID: Loading...</p>
+                <p class="profile-meta">Status: <span class="active-text">Active</span></p>
+              </div>
+
+              <figure class="profile-image-frame">
+                <img src="assets/profile.png" alt="Profile scan placeholder" />
+              </figure>
+            </div>
+          </section>
+
+          <section class="finger-grid" aria-label="Fingerprint scans">
+            <figure class="finger-card">
+              <span>L</span>
+              <img src="assets/finger-L.png" alt="Left fingerprint scan" />
+            </figure>
+
+            <figure class="finger-card">
+              <span>R</span>
+              <img src="assets/finger-R.png" alt="Right fingerprint scan" />
+            </figure>
+          </section>
+
+          <section class="stats-row" aria-label="Profile statistics">
+            <div class="mini-panel">
+              <p>Total XP</p>
+              <h3 id="total-xp">Loading...</h3>
+            </div>
+
+            <div class="mini-panel">
+              <p>XP Transactions</p>
+              <h3 id="xp-count">...</h3>
+            </div>
+          </section>
+          <section class="panel activity-panel">
+  <div class="panel-top compact">
+    <h2>Last Activity</h2>
+  </div>
+
+  <div class="activity-content">
+    <p id="last-activity-date" class="activity-date">Loading...</p>
+    <p id="last-activity-name" class="activity-name">Checking your latest progress</p>
+  </div>
+</section>
+
+        </aside>
+
+        <section class="right-column">
+  <section class="panel chart-card xp-project-panel">
+    <div class="panel-top">
+      <h2>XP Per Project</h2>
+      <div class="data-chip">Data Set: All Projects</div>
+    </div>
+
+    <div id="xp-chart"></div>
+  </section>
+
+  <div class="lower-charts-row">
+    <section class="panel skills-card">
+      <div class="panel-top">
+        <h2>Skills</h2>
+        <div class="data-chip">Radar Graph</div>
+      </div>
+
+      <div id="skills-list" class="svg-chart"></div>
+    </section>
+
+    <section class="panel project-ratio-panel">
+      <div class="panel-top">
+        <h2>Projects Ratio</h2>
+        <div class="data-chip">PASS / FAIL</div>
+      </div>
+
+      <div id="project-ratio-chart" class="svg-chart"></div>
+    </section>
+  </div>
+</section>
+
+         
+        </section>
+      </div>
+
+      <footer class="dash-footer">
+        <span class="prompt">&gt;_</span>
+        <span>Done by: Ola </span>
+        <span>Port: 4000</span>
+        <span>Protocol: GraphQL/HTTP</span>
+        <span>Data Sync: OK</span>
+      </footer>
+
+      <div class="token-box" aria-hidden="true">
+        <p class="token-label">Saved token preview:</p>
+        <code id="token-preview"></code>
+      </div>
+
+      <button id="logout-btn" class="secondary" type="button">Logout</button>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+  <script src="queries.js"></script>
+  <script src="api.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
